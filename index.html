@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MelhorScore Empresarial | Pronampe, Score e Rating</title>
+  <meta name="description" content="Crédito empresarial, Pronampe, score, rating e organização documental para empresas que querem chegar mais fortes na mesa de crédito.">
+  <style>
+    :root {
+      --bg: #05070d;
+      --panel: #0d1422;
+      --panel2: #121d30;
+      --text: #f7f9ff;
+      --muted: #bdc8d8;
+      --line: rgba(255, 255, 255, .14);
+      --green: #2be477;
+      --yellow: #ffc928;
+      --orange: #ff9f1a;
+      --max: 1160px;
+      --radius: 8px;
+      --shadow: 0 28px 90px rgba(0, 0, 0, .44);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(43, 228, 119, .2), transparent 28%),
+        radial-gradient(circle at 86% 12%, rgba(255, 201, 40, .16), transparent 26%),
+        linear-gradient(180deg, #05070d 0%, #0a101d 50%, #05070d 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 7, 13, .9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav, .wrap, .hero-inner, .proof-grid {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: #07110b;
+      background: linear-gradient(135deg, var(--yellow), var(--green));
+      border-radius: 7px;
+      box-shadow: 0 0 28px rgba(43, 228, 119, .36);
+    }
+
+    .seal {
+      color: #07110b;
+      background: var(--yellow);
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 68px);
+      display: grid;
+      align-items: center;
+      padding: 74px 0 56px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5, 7, 13, .98) 0%, rgba(5, 7, 13, .86) 48%, rgba(5, 7, 13, .42) 100%),
+        repeating-linear-gradient(135deg, transparent 0 24px, rgba(255, 255, 255, .035) 25px 26px);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 690px) minmax(300px, 1fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .pill {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      color: #07110b;
+      background: var(--yellow);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: .88;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+    }
+
+    h1 strong {
+      display: block;
+      color: var(--yellow);
+      text-shadow: 0 0 34px rgba(255, 201, 40, .28);
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 22px 0 0;
+      color: #e8eef8;
+      font-size: clamp(18px, 2.3vw, 24px);
+      line-height: 1.28;
+      font-weight: 750;
+    }
+
+    .lead span { color: var(--green); }
+
+    .hero-badge {
+      width: min(100%, 420px);
+      justify-self: end;
+      padding: 26px;
+      background:
+        radial-gradient(circle at 70% 18%, rgba(255, 201, 40, .28), transparent 28%),
+        linear-gradient(160deg, rgba(43, 228, 119, .16), rgba(13, 20, 34, .96));
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .score-ring {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #0d1422 0 54%, transparent 55%),
+        conic-gradient(var(--green) 0 76%, rgba(255, 255, 255, .12) 76% 100%);
+      box-shadow: 0 0 54px rgba(43, 228, 119, .26);
+    }
+
+    .score-ring b {
+      color: var(--yellow);
+      font-size: 48px;
+      letter-spacing: -.06em;
+    }
+
+    .hero-badge h2 {
+      margin: 0;
+      font-size: 32px;
+      line-height: .98;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .proof-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: -28px;
+    }
+
+    .proof, .card, .notice, .alert-box, .steps, .cta-band {
+      background: linear-gradient(180deg, rgba(18, 29, 48, .96), rgba(13, 20, 34, .96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .proof { padding: 20px; }
+
+    .proof b {
+      display: block;
+      color: var(--yellow);
+      font-size: 26px;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .proof span, .card p, .step span, .notice p, .section-head p, footer {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    section { padding: 74px 0; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 650px) minmax(260px, 1fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: .95;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .cards, .notices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card, .notice { padding: 24px; }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      color: #07110b;
+      background: linear-gradient(135deg, var(--yellow), var(--green));
+      border-radius: 7px;
+      font-size: 28px;
+      font-weight: 950;
+    }
+
+    .card h3, .notice b {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .alert-box, .steps { padding: 28px; }
+
+    .alert-box {
+      background:
+        linear-gradient(180deg, rgba(255, 159, 26, .18), transparent 56%),
+        var(--panel2);
+    }
+
+    .alert-box p {
+      color: #e3e9f4;
+      font-size: 18px;
+      font-weight: 740;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .num {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      color: #07110b;
+      background: var(--yellow);
+      border-radius: 7px;
+      font-weight: 950;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    .cta-band {
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(255, 201, 40, .2), rgba(43, 228, 119, .16)),
+        #0d1422;
+      border-color: rgba(255, 201, 40, .28);
+    }
+
+    .cta-band p {
+      max-width: 760px;
+      margin: 12px 0 0;
+      color: #dbe5f4;
+      font-size: 18px;
+      font-weight: 730;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      padding: 0 22px;
+      border-radius: 999px;
+      color: #07110b;
+      background: linear-gradient(135deg, var(--yellow), var(--green));
+      box-shadow: 0 20px 48px rgba(43, 228, 119, .34);
+      font-size: 14px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    .notice b {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .notice i {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: #07110b;
+      background: linear-gradient(135deg, var(--yellow), var(--green));
+      border-radius: 7px;
+      font-style: normal;
+      font-size: 17px;
+    }
+
+    footer {
+      padding: 28px 0 92px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .float-cta {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .section-head, .split, .cta-band {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-badge {
+        justify-self: start;
+      }
+
+      .proof-grid, .cards, .notices {
+        grid-template-columns: 1fr;
+      }
+
+      .seal { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .brand { font-size: 14px; }
+      h1 { font-size: 46px; }
+      .hero { padding-top: 42px; }
+      .float-cta {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="principal">
+      <div class="brand" aria-label="MelhorScore Empresarial">
+        <span class="brand-mark">M</span>
+        <span>MelhorScore Empresarial</span>
+      </div>
+      <span class="seal">Pronampe + Score + Rating</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div>
+          <span class="pill">Crédito inteligente para empresas</span>
+          <h1 id="hero-title">Crédito travado? <strong>Vire o jogo.</strong></h1>
+          <p class="lead">
+            Sua empresa pode estar perdendo acesso a capital por <span>score baixo, rating ruim, documentação fraca ou leitura bancária pouco estratégica</span>.
+          </p>
+        </div>
+        <aside class="hero-badge" aria-label="painel de score">
+          <div class="score-ring"><b>Score</b></div>
+          <h2>Chegue mais forte na mesa de crédito.</h2>
+          <p>Organização documental, leitura de risco, Pronampe, rating e estratégia comercial em uma análise objetiva.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="proof-grid" aria-label="benefícios principais">
+      <div class="proof">
+        <b>Pronampe</b>
+        <span>Preparação documental e análise do potencial para buscar crédito empresarial.</span>
+      </div>
+      <div class="proof">
+        <b>Score</b>
+        <span>Mapeamento dos fatores que influenciam a leitura de crédito do CNPJ.</span>
+      </div>
+      <div class="proof">
+        <b>Rating</b>
+        <span>Organização da empresa para se apresentar melhor perante bancos e parceiros.</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Dinheiro existe. O banco precisa enxergar risco menor.</h2>
+          <p>Antes de pedir crédito, sua empresa precisa estar bem apresentada. A análise identifica travas, organiza documentos e orienta a estratégia de abordagem.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">↗</div>
+            <h3>Capital para crescer</h3>
+            <p>Estruture a busca por Pronampe e capital de giro com objetivo claro: produzir, vender e atravessar gargalos de caixa.</p>
+          </article>
+          <article class="card">
+            <div class="icon">✓</div>
+            <h3>Perfil mais forte</h3>
+            <p>Score, rating, pendências, consultas, faturamento e documentos contam uma história. A ideia é arrumar essa história.</p>
+          </article>
+          <article class="card">
+            <div class="icon">!</div>
+            <h3>Menos tentativa cega</h3>
+            <p>Crédito empresarial exige leitura prévia. Primeiro se analisa, depois se escolhe o caminho de abordagem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div class="alert-box">
+          <span class="pill">Alerta empresarial</span>
+          <h2>Seu CNPJ pode estar falando mal de você.</h2>
+          <p>Banco olha muito além do faturamento. Ele cruza comportamento financeiro, histórico de crédito, restrições, rating, documentos e sinais de risco. Quando essa leitura está organizada, sua empresa chega mais forte na mesa de crédito.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <span><b>Diagnóstico rápido</b>Leitura inicial de score, rating, restrições, documentação e objetivo de crédito.</span>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <span><b>Plano de correção</b>Indicação do que precisa ser organizado antes da abordagem bancária.</span>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <span><b>Estratégia de crédito</b>Enquadramento para Pronampe, capital de giro ou alternativa compatível com o perfil.</span>
+          </div>
+          <div class="step">
+            <span class="num">4</span>
+            <span><b>Contato consultivo</b>Você fala com uma pessoa real e entende o próximo passo sem enrolação.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Peça crédito com força.</h2>
+            <p>Faça uma análise antes e descubra se sua empresa está pronta para buscar Pronampe, melhorar sua leitura bancária e negociar capital com mais estratégia.</p>
+          </div>
+          <span class="seal">Score, rating e Pronampe</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Segurança e avisos importantes</h2>
+          <p>Atendimento comercial com cuidado nos dados, linguagem clara e orientação objetiva para empresas que querem buscar crédito com mais força.</p>
+        </div>
+        <div class="notices">
+          <div class="notice">
+            <b><i>✓</i> Proteção de dados</b>
+            <p>Seus dados são usados para atendimento, análise inicial e direcionamento consultivo da demanda de crédito.</p>
+          </div>
+          <div class="notice">
+            <b><i>🔒</i> Seus acessos ficam com você</b>
+            <p>Senha de banco, código de autenticação, token pessoal e acesso direto às contas permanecem sempre sob seu controle.</p>
+          </div>
+          <div class="notice">
+            <b><i>◆</i> Análise individual</b>
+            <p>Cada CNPJ passa por leitura própria de score, rating, documentação, faturamento e objetivo financeiro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      MelhorScore Empresarial - análise consultiva de crédito, score, rating, Pronampe e organização documental para empresas.
+    </div>
+  </footer>
+
+  <a class="button float-cta" href="https://wa.me/5511999275706?text=Ol%C3%A1%2C%20quero%20avaliar%20Pronampe%2C%20score%20e%20rating%20da%20minha%20empresa.">Fale com o especialista</a>
+</body>
+</html>
